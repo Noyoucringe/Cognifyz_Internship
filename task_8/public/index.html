@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 8 - Advanced Server-Side Features</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Task 8: Advanced Server-Side Functionality</h1>
+      <p>Middleware insights, background job queue processing, and server-side caching.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>Middleware + Logging</h2>
+        <button id="loadLogsBtn" type="button">Load Request Logs</button>
+        <pre id="logsOutput" class="output">Logs will appear here.</pre>
+      </section>
+
+      <section class="panel">
+        <h2>Background Job Queue</h2>
+        <form id="jobForm" novalidate>
+          <label for="jobSize">Job size (1-10)</label>
+          <input id="jobSize" type="number" min="1" max="10" value="3" required />
+          <div class="actions">
+            <button type="submit">Enqueue Job</button>
+            <button id="refreshJobsBtn" type="button" class="ghost">Refresh Jobs</button>
+          </div>
+        </form>
+        <p id="jobMessage" class="message" aria-live="polite"></p>
+        <pre id="jobsOutput" class="output">Queue state will appear here.</pre>
+      </section>
+
+      <section class="panel wide">
+        <h2>Server-Side Cache</h2>
+        <form id="cacheForm" novalidate>
+          <label for="cacheSize">Compute size (1-10)</label>
+          <input id="cacheSize" type="number" min="1" max="10" value="4" required />
+          <div class="actions">
+            <button type="submit">Compute (with cache)</button>
+            <button id="cacheStatsBtn" type="button" class="ghost">Cache Stats</button>
+          </div>
+        </form>
+        <p id="cacheMessage" class="message" aria-live="polite"></p>
+        <pre id="cacheOutput" class="output">Cache response will appear here.</pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

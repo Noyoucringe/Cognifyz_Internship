@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 1 - Form Submission</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f5f7fb;
+      }
+
+      .card {
+        width: min(92vw, 520px);
+        background: #ffffff;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      label {
+        display: block;
+        margin-top: 0.9rem;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        margin-top: 0.3rem;
+        padding: 0.65rem;
+        border: 1px solid #d2d7e2;
+        border-radius: 8px;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      button {
+        margin-top: 1rem;
+        width: 100%;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        background: #0b63f6;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .error {
+        margin: 0.75rem 0 0;
+        color: #b00020;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>User Input Form</h1>
+      <p>Submit the form to test server-side handling and rendering.</p>
+
+      <% if (error) { %>
+      <p class="error"><%= error %></p>
+      <% } %>
+
+      <form action="/submit" method="POST">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          value="<%= formData.name || '' %>"
+          required
+        />
+
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          value="<%= formData.email || '' %>"
+          required
+        />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required><%= formData.message || '' %></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2 - Extended Form</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(120deg, #eef7ff, #f8f4ff);
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+
+      .card {
+        width: min(95vw, 700px);
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 1.5rem;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        margin: 0;
+      }
+
+      .subtitle {
+        margin-top: 0.4rem;
+        color: #4a5568;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #d9deea;
+        border-radius: 8px;
+        padding: 0.6rem;
+        font: inherit;
+      }
+
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .checks label,
+      .terms {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-weight: 500;
+      }
+
+      .checks input,
+      .terms input {
+        width: auto;
+      }
+
+      .hint,
+      .counter {
+        font-size: 0.9rem;
+        color: #576176;
+      }
+
+      .errors {
+        margin-top: 1rem;
+        background: #fff2f2;
+        border: 1px solid #f4bcbc;
+        border-radius: 10px;
+        padding: 0.8rem 1rem;
+      }
+
+      .errors p {
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .errors ul {
+        margin: 0.5rem 0 0;
+        padding-left: 1.1rem;
+      }
+
+      .actions {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: 0.9rem;
+      }
+
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 0.72rem 1rem;
+        cursor: pointer;
+      }
+
+      button[type='submit'] {
+        background: #0b63f6;
+        color: #ffffff;
+      }
+
+      button[type='button'] {
+        background: #edf2f7;
+        color: #1f2937;
+      }
+
+      .client-error {
+        margin-top: 0.8rem;
+        color: #b00020;
+        font-weight: 600;
+      }
+
+      @media (max-width: 680px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Extended Registration Form</h1>
+      <p class="subtitle">
+        Includes inline style, inline JavaScript interactions, and validation on client + server.
+      </p>
+
+      <% if (errors.length > 0) { %>
+      <section class="errors">
+        <p>Server-side validation errors:</p>
+        <ul>
+          <% errors.forEach(function (error) { %>
+          <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </section>
+      <% } %>
+
+      <form id="userForm" action="/submit" method="POST" novalidate>
+        <div class="grid">
+          <div>
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" value="<%= formData.name || '' %>" />
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="<%= formData.email || '' %>" />
+          </div>
+
+          <div>
+            <label for="age">Age (18 to 100)</label>
+            <input id="age" name="age" type="number" min="18" max="100" value="<%= formData.age || '' %>" />
+          </div>
+
+          <div>
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="">Select role</option>
+              <option value="Student" <%= formData.role === 'Student' ? 'selected' : '' %>>Student</option>
+              <option value="Intern" <%= formData.role === 'Intern' ? 'selected' : '' %>>Intern</option>
+              <option value="Developer" <%= formData.role === 'Developer' ? 'selected' : '' %>>Developer</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label>Skills</label>
+            <div class="checks">
+              <label>
+                <input type="checkbox" name="skills" value="HTML" <%= (formData.skills || []).includes('HTML') ? 'checked' : '' %> />
+                HTML
+              </label>
+              <label>
+                <input type="checkbox" name="skills" value="CSS" <%= (formData.skills || []).includes('CSS') ? 'checked' : '' %> />
+                CSS
+              </label>
+              <label>
+                <input type="checkbox" name="skills" value="JavaScript" <%= (formData.skills || []).includes('JavaScript') ? 'checked' : '' %> />
+                JavaScript
+              </label>
+              <label>
+                <input type="checkbox" name="skills" value="Node.js" <%= (formData.skills || []).includes('Node.js') ? 'checked' : '' %> />
+                Node.js
+              </label>
+            </div>
+          </div>
+
+          <div class="full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4"><%= formData.message || '' %></textarea>
+            <div class="counter"><span id="charCount">0</span> characters</div>
+          </div>
+
+          <div class="full">
+            <label class="terms">
+              <input id="terms" name="terms" type="checkbox" <%= formData.terms ? 'checked' : '' %> />
+              I accept the terms and conditions
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="button" id="fillDemo">Fill Demo Data</button>
+        </div>
+
+        <p id="clientError" class="client-error" aria-live="polite"></p>
+        <p class="hint">You can also view all valid submissions at <a href="/submissions">/submissions</a>.</p>
+      </form>
+    </main>
+
+    <script>
+      (function () {
+        const form = document.getElementById('userForm');
+        const messageInput = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+        const clientError = document.getElementById('clientError');
+        const fillDemo = document.getElementById('fillDemo');
+
+        function updateCharacterCount() {
+          charCount.textContent = String(messageInput.value.length);
+        }
+
+        function getCheckedSkillsCount() {
+          return document.querySelectorAll('input[name="skills"]:checked').length;
+        }
+
+        function validateClientSide() {
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const age = Number(document.getElementById('age').value);
+          const role = document.getElementById('role').value;
+          const message = messageInput.value.trim();
+          const termsChecked = document.getElementById('terms').checked;
+
+          if (name.length < 3) {
+            return 'Name must be at least 3 characters.';
+          }
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return 'Please enter a valid email address.';
+          }
+
+          if (!Number.isInteger(age) || age < 18 || age > 100) {
+            return 'Age must be an integer between 18 and 100.';
+          }
+
+          if (!role) {
+            return 'Please select your role.';
+          }
+
+          if (getCheckedSkillsCount() === 0) {
+            return 'Select at least one skill.';
+          }
+
+          if (message.length < 10) {
+            return 'Message must be at least 10 characters.';
+          }
+
+          if (!termsChecked) {
+            return 'You must accept the terms before submitting.';
+          }
+
+          return '';
+        }
+
+        messageInput.addEventListener('input', updateCharacterCount);
+
+        fillDemo.addEventListener('click', function () {
+          document.getElementById('name').value = 'Demo User';
+          document.getElementById('email').value = 'demo.user@example.com';
+          document.getElementById('age').value = '21';
+          document.getElementById('role').value = 'Intern';
+          document.querySelector('input[name="skills"][value="HTML"]').checked = true;
+          document.querySelector('input[name="skills"][value="JavaScript"]').checked = true;
+          messageInput.value = 'I am excited to submit this extended form task.';
+          document.getElementById('terms').checked = true;
+          clientError.textContent = '';
+          updateCharacterCount();
+        });
+
+        form.addEventListener('submit', function (event) {
+          const errorMessage = validateClientSide();
+          if (errorMessage) {
+            event.preventDefault();
+            clientError.textContent = errorMessage;
+            return;
+          }
+
+          clientError.textContent = '';
+        });
+
+        updateCharacterCount();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 4 - Validation and Client Routing</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="ambient-bg"></div>
+
+    <header class="app-header">
+      <h1>Task 4: Smart Signup Studio</h1>
+      <p>Complex validation, dynamic DOM updates, and client-side routing.</p>
+      <nav class="route-nav" aria-label="Primary">
+        <a href="/form" data-link>Form</a>
+        <a href="/preview" data-link>Live Preview</a>
+        <a href="/submissions" data-link>Submissions</a>
+      </nav>
+    </header>
+
+    <main class="app-shell" id="app"></main>
+
+    <template id="form-view-template">
+      <section class="panel form-panel">
+        <h2>Create Account</h2>
+        <form id="signupForm" novalidate>
+          <div class="row">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" placeholder="e.g., Meghamsh Anirudh" />
+            <small class="hint">At least 3 characters.</small>
+          </div>
+
+          <div class="row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" />
+          </div>
+
+          <div class="row two-col">
+            <div>
+              <label for="username">Username</label>
+              <input id="username" name="username" type="text" placeholder="letters, numbers, _" />
+            </div>
+            <div>
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" min="16" max="99" />
+            </div>
+          </div>
+
+          <div class="row">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" placeholder="Strong password" />
+              <button type="button" id="togglePassword" class="mini-btn">Show</button>
+            </div>
+            <div class="strength-meter" aria-hidden="true">
+              <div id="strengthFill"></div>
+            </div>
+            <p id="strengthText" class="hint">Strength: Not set</p>
+            <ul id="passwordRules" class="rule-list">
+              <li data-rule="length">8+ characters</li>
+              <li data-rule="upper">At least 1 uppercase letter</li>
+              <li data-rule="lower">At least 1 lowercase letter</li>
+              <li data-rule="digit">At least 1 number</li>
+              <li data-rule="symbol">At least 1 special symbol</li>
+              <li data-rule="spaces">No spaces</li>
+            </ul>
+          </div>
+
+          <div class="row">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" />
+          </div>
+
+          <div class="row">
+            <label for="bio">Short Bio</label>
+            <textarea id="bio" name="bio" rows="4" placeholder="Write at least 20 characters..."></textarea>
+            <p class="hint"><span id="bioCount">0</span>/200 characters</p>
+          </div>
+
+          <label class="consent">
+            <input id="terms" name="terms" type="checkbox" />
+            I agree to the terms and privacy policy.
+          </label>
+
+          <p id="formError" class="error-text" aria-live="polite"></p>
+          <p id="formSuccess" class="success-text" aria-live="polite"></p>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn">Create Account</button>
+            <button type="button" id="seedData" class="secondary-btn">Fill Sample Data</button>
+          </div>
+        </form>
+      </section>
+    </template>
+
+    <template id="preview-view-template">
+      <section class="panel preview-panel">
+        <h2>Live Profile Preview</h2>
+        <div class="profile-card" id="profileCard">
+          <div class="avatar" id="avatar">?</div>
+          <div>
+            <p class="name" id="previewName">No name yet</p>
+            <p class="meta" id="previewUsername">@username</p>
+          </div>
+        </div>
+
+        <dl class="preview-grid">
+          <div><dt>Email</dt><dd id="previewEmail">-</dd></div>
+          <div><dt>Age</dt><dd id="previewAge">-</dd></div>
+          <div><dt>Bio</dt><dd id="previewBio">-</dd></div>
+          <div><dt>Password Strength</dt><dd id="previewStrength">-</dd></div>
+        </dl>
+
+        <p class="hint">This view updates instantly while typing in the form route.</p>
+      </section>
+    </template>
+
+    <template id="submissions-view-template">
+      <section class="panel submissions-panel">
+        <h2>Saved Submissions (Client-Side)</h2>
+        <p class="hint">Stored in localStorage for this browser session and reused across route changes.</p>
+        <div id="submissionList" class="submission-list"></div>
+        <button id="clearSubmissions" class="secondary-btn" type="button">Clear Saved Data</button>
+      </section>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 7 - Advanced API Usage</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Task 7: Advanced API Usage and External API Integration</h1>
+      <p>OAuth concepts, third-party weather API proxying, and production-style rate limiting + error handling.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <h2>OAuth 2.0 Concepts</h2>
+        <button id="loadConceptsBtn" type="button">Load Concepts</button>
+        <button id="startGithubOAuthBtn" type="button" class="ghost">Start GitHub OAuth</button>
+        <p class="hint">If GitHub env variables are missing, the API returns a clear configuration error.</p>
+        <pre id="oauthOutput" class="output">Click "Load Concepts" to fetch /api/oauth/concepts</pre>
+      </section>
+
+      <section class="panel">
+        <h2>External Weather API</h2>
+        <form id="weatherForm" novalidate>
+          <label for="cityInput">City</label>
+          <input id="cityInput" type="text" placeholder="Mumbai" required />
+          <div class="actions">
+            <button type="submit">Fetch Weather</button>
+            <button id="burstTestBtn" type="button" class="ghost">Run Rate Limit Test</button>
+          </div>
+        </form>
+        <p id="weatherMessage" class="message" aria-live="polite"></p>
+        <pre id="weatherOutput" class="output">Weather results will appear here.</pre>
+      </section>
+
+      <section class="panel wide">
+        <h2>API Request Log</h2>
+        <p class="hint">Shows status, remaining rate-limit header, and structured error payloads.</p>
+        <div id="logContainer" class="log-container"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

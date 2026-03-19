@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2 - All Submissions</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+
+      .card {
+        width: min(96vw, 900px);
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 1.2rem;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      th,
+      td {
+        border: 1px solid #e2e8f0;
+        padding: 0.55rem;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f1f5f9;
+      }
+
+      .empty {
+        margin-top: 1rem;
+        font-weight: 600;
+      }
+
+      a {
+        color: #1166cc;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>All Valid Submissions</h1>
+      <a href="/">Back to form</a>
+
+      <% if (submissions.length === 0) { %>
+      <p class="empty">No submissions stored yet.</p>
+      <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Skills</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% submissions.forEach(function (row) { %>
+          <tr>
+            <td><%= row.id %></td>
+            <td><%= row.name %></td>
+            <td><%= row.email %></td>
+            <td><%= row.role %></td>
+            <td><%= row.skills.join(', ') %></td>
+            <td><%= row.createdAt %></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+      <% } %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "cognifyz-internship",
+  "version": "1.0.0",
+  "description": "",
+  "main": "task_1/server.js",
+  "scripts": {
+    "start:task1": "node task_1/server.js",
+    "start:task2": "node task_2/server.js",
+    "start:task3": "node task_3/server.js",
+    "start:task4": "node task_4/server.js",
+    "start:task5": "node task_5/server.js",
+    "start:task6": "node task_6/server.js",
+    "start:task7": "node task_7/server.js",
+    "start:task8": "node task_8/server.js",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^6.0.1"
+  }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 5 - API Integration Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Task 5: API Integration and Front-End Interaction</h1>
+      <p>Use this dashboard to create, read, update, and delete tasks via your own REST API.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2 id="formTitle">Create Task</h2>
+        <form id="taskForm" novalidate>
+          <input type="hidden" id="taskId" />
+
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" placeholder="Task title" required />
+
+          <label for="category">Category</label>
+          <input id="category" name="category" type="text" placeholder="Backend / Frontend / Testing" required />
+
+          <label for="status">Status</label>
+          <select id="status" name="status" required>
+            <option value="todo">Todo</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+
+          <label for="dueDate">Due Date</label>
+          <input id="dueDate" name="dueDate" type="date" required />
+
+          <p id="formMessage" class="message" aria-live="polite"></p>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn">Create Task</button>
+            <button type="button" id="cancelEdit" class="ghost" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="list-header">
+          <h2>Tasks from API</h2>
+          <button id="refreshBtn" class="ghost" type="button">Refresh</button>
+        </div>
+        <p class="hint">Data source: GET /api/tasks</p>
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+
+    <template id="taskCardTemplate">
+      <article class="task-card">
+        <div class="task-top">
+          <h3 class="task-title"></h3>
+          <span class="badge"></span>
+        </div>
+        <p class="meta category"></p>
+        <p class="meta due-date"></p>
+        <div class="task-actions">
+          <button class="edit-btn" type="button">Edit</button>
+          <button class="delete-btn danger" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

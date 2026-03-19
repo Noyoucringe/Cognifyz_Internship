@@ -1,0 +1,221 @@
+:root {
+  --ink: #10121d;
+  --muted: #5d6473;
+  --bg-soft: #f6f7fc;
+  --accent: #f97316;
+  --accent-2: #14b8a6;
+  --panel: #ffffff;
+  --shadow: 0 18px 40px rgba(16, 18, 29, 0.1);
+}
+
+body {
+  background: radial-gradient(circle at 10% 10%, #ffe9d3 0, transparent 34%),
+    radial-gradient(circle at 90% 20%, #d7fff5 0, transparent 35%),
+    var(--bg-soft);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-nav {
+  background: linear-gradient(90deg, #1b1f3b, #0f172a);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.22);
+}
+
+.hero-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 360px;
+  height: 360px;
+  background: conic-gradient(from 50deg, rgba(249, 115, 22, 0.35), rgba(20, 184, 166, 0.12), rgba(249, 115, 22, 0.35));
+  border-radius: 50%;
+  filter: blur(18px);
+  animation: pulseFloat 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card {
+  background: var(--panel);
+  border: 1px solid rgba(16, 18, 29, 0.08);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transform: translateY(0);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 46px rgba(16, 18, 29, 0.18);
+}
+
+.stat-box {
+  background: linear-gradient(160deg, #fff8f0, #f8fffc);
+  border-radius: 14px;
+  padding: 0.8rem 0.5rem;
+  transition: transform 0.25s ease;
+}
+
+.stat-box:hover {
+  transform: scale(1.04);
+}
+
+.stat-box .value {
+  font-size: clamp(1.2rem, 1vw + 0.9rem, 1.6rem);
+  font-weight: 800;
+}
+
+.stat-box .label {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.feature-card {
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(20, 184, 166, 0.55);
+}
+
+.gradient-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9ff 60%, #f0fcf9 100%);
+}
+
+.highlight-card {
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(16, 18, 29, 0.06);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(16, 18, 29, 0.08);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: revealUp 0.75s ease forwards;
+  transition: transform 0.28s ease;
+}
+
+.highlight-card.delay-0 {
+  animation-delay: 0ms;
+}
+
+.highlight-card.delay-1 {
+  animation-delay: 90ms;
+}
+
+.highlight-card.delay-2 {
+  animation-delay: 180ms;
+}
+
+.highlight-card.delay-3 {
+  animation-delay: 270ms;
+}
+
+.highlight-card.delay-4 {
+  animation-delay: 360ms;
+}
+
+.highlight-card.delay-5 {
+  animation-delay: 450ms;
+}
+
+.highlight-card:hover {
+  transform: translateY(-5px);
+}
+
+.contact-panel,
+.timeline-panel {
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid rgba(16, 18, 29, 0.07);
+  box-shadow: var(--shadow);
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.timeline li:last-child {
+  margin-bottom: 0;
+}
+
+.timeline .dot {
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  border-radius: 50%;
+  margin-top: 0.35rem;
+  box-shadow: 0 0 0 5px rgba(20, 184, 166, 0.12);
+}
+
+.form-control:focus,
+.btn:focus {
+  box-shadow: 0 0 0 0.25rem rgba(20, 184, 166, 0.28);
+  border-color: rgba(20, 184, 166, 0.65);
+}
+
+.theme-contrast {
+  --ink: #0a0b12;
+  --muted: #343a4a;
+  --bg-soft: #f2f5ff;
+  --panel: #ffffff;
+  --shadow: 0 18px 36px rgba(10, 11, 18, 0.14);
+}
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(16px) scale(1.08);
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-section::before {
+    width: 250px;
+    height: 250px;
+    filter: blur(14px);
+  }
+
+  .hero-card {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  .feature-card,
+  .highlight-card,
+  .contact-panel,
+  .timeline-panel {
+    border-radius: 14px;
+  }
+
+  .hero-section {
+    padding-top: 1rem;
+  }
+}

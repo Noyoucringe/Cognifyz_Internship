@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 2 - Result</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #edf7ee;
+      }
+
+      .card {
+        width: min(94vw, 680px);
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 1.4rem;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        margin: 0;
+      }
+
+      .pill {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background: #d6f5dd;
+        color: #0f5132;
+        font-weight: 700;
+      }
+
+      .meta {
+        margin-top: 1rem;
+        background: #f7faf8;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 1rem;
+      }
+
+      .meta p {
+        margin: 0.35rem 0;
+      }
+
+      .actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.8rem;
+      }
+
+      a {
+        color: #1166cc;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Submission Saved</h1>
+      <span class="pill">Temporary server storage updated</span>
+
+      <section class="meta">
+        <p><strong>ID:</strong> <%= submission.id %></p>
+        <p><strong>Name:</strong> <%= submission.name %></p>
+        <p><strong>Email:</strong> <%= submission.email %></p>
+        <p><strong>Age:</strong> <%= submission.age %></p>
+        <p><strong>Role:</strong> <%= submission.role %></p>
+        <p><strong>Skills:</strong> <%= submission.skills.join(', ') %></p>
+        <p><strong>Message:</strong> <%= submission.message %></p>
+        <p><strong>Created At:</strong> <%= submission.createdAt %></p>
+        <p><strong>Total Valid Submissions:</strong> <%= totalSubmissions %></p>
+      </section>
+
+      <div class="actions">
+        <a href="/">Submit another form</a>
+        <a href="/submissions">View all submissions</a>
+      </div>
+    </main>
+  </body>
+</html>
